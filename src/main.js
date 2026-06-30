@@ -23,10 +23,23 @@ const textureLoader = new THREE.TextureLoader();
 
 // geometry
 const geometry = new THREE.BoxGeometry(1, 1, 1);
+const uv2Geometry = new THREE.BufferAttribute(geometry.attributes.uv.array, 2);
+geometry.setAttribute("uv2", uv2Geometry);
 const torusKnotGeometry = new THREE.TorusKnotGeometry(0.5, 0.15, 100, 16);
+const uv2TorusKnotGeometry = new THREE.BufferAttribute(
+  torusKnotGeometry.attributes.uv.array,
+  2,
+);
+torusKnotGeometry.setAttribute("uv2", uv2TorusKnotGeometry);
 const planeGeometry = new THREE.PlaneGeometry(1, 1);
+const uv2PlaneGeometry = new THREE.BufferAttribute(planeGeometry.attributes.uv.array, 2);
+planeGeometry.setAttribute("uv2", uv2PlaneGeometry);
 const sphereGeometry = new THREE.SphereGeometry(0.5, 32, 32);
+const uv2SphereGeometry = new THREE.BufferAttribute(sphereGeometry.attributes.uv.array, 2);
+sphereGeometry.setAttribute("uv2", uv2SphereGeometry);
 const cylinderGeometry = new THREE.CylinderGeometry(0.5, 0.5, 1, 32);
+const uv2CylinderGeometry = new THREE.BufferAttribute(cylinderGeometry.attributes.uv.array, 2);
+cylinderGeometry.setAttribute("uv2", uv2CylinderGeometry);
 
 // texture
 const steelAo = textureLoader.load(
@@ -49,14 +62,17 @@ const steelRoughness = textureLoader.load(
 );
 
 // material
-const material = new THREE.MeshToonMaterial();
+const material = new THREE.MeshStandardMaterial();
 material.map = steelAlbedo;
 material.aoMap = steelAo;
+material.aoMapIntensity = 0.2;
 material.roughnessMap = steelRoughness;
+material.roughness = 1;
 material.metalnessMap = steelMetallic;
+material.metalness = 1;
 material.normalMap = steelNormal;
 material.displacementMap = steelHeight;
-material.displacementScale = 0.05;
+material.displacementScale = 0.1;
 
 // mesh
 const cube = new THREE.Mesh(geometry, material);
